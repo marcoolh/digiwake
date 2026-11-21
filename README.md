@@ -13,7 +13,7 @@
 
 [Assembly](https://drive.google.com/file/d/14Auos1Mu9xcX12qs4B4uwYqz5Ap6sRDC/view?usp=sharing)
 
-## FS3 - settings (TODO)
+## FS3 - settings
 
 required:
 - [x] time +/-
@@ -41,6 +41,8 @@ menu/
 │  ├─ set alarm sound
 │  ├─ set snooze timer
 ```
+
+[Assembly](https://drive.google.com/file/d/1zi6nI4z0cyyDoEQ3sF7XZXUOfjSTQjhc/view?usp=sharing)
 
 
 ## FS4 - Generating an audio signal
