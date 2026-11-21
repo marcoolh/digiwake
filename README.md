@@ -7,11 +7,10 @@
 
 ## FS1 - DS1302
 
-[Assembly](https://drive.google.com/file/d/1voet-kAZunt6N1tK_R9MgCMQE3W1XNB7/view?usp=sharing)
-
+![Schematic](docs/fs1.png)
 ## FS2 - LED Matrices
 
-[Assembly](https://drive.google.com/file/d/14Auos1Mu9xcX12qs4B4uwYqz5Ap6sRDC/view?usp=sharing)
+![Schematic](docs/fs2.png)
 
 ## FS3 - settings
 
@@ -42,20 +41,20 @@ menu/
 │  ├─ set snooze timer
 ```
 
-[Assembly](https://drive.google.com/file/d/1zi6nI4z0cyyDoEQ3sF7XZXUOfjSTQjhc/view?usp=sharing)
+![Schematic](docs/fs3.png)
 
 
 ## FS4 - Generating an audio signal
 
-[Assembly](https://drive.google.com/file/d/1QJJtH3CrfIdMJ2S_9I3QHzrtJ4j_gFbE/view?usp=sharing)
+![Schematic](docs/fs4.png)
 
 ## FS5 - Display a menu
 
-[Assembly](https://drive.google.com/file/d/17KXN20WPzP5myJb1YjryWOhIgDpKnAoN/view?usp=sharing)
+![Schematic](docs/fs5.png)
 
 ## FS6 - Detect alarm stop
 
-[Assembly](https://drive.google.com/file/d/1zEwEQPL_oZcpKv1-vZs2qmZso0tvlyG2/view?usp=sharing)
+![Schematic](docs/fs6.png)
 
 ## full schematic
 
