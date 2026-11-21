@@ -22,3 +22,7 @@
 ## FS5 - Display a menu
 
 [Assembly](https://drive.google.com/file/d/17KXN20WPzP5myJb1YjryWOhIgDpKnAoN/view?usp=sharing)
+
+## FS6 - Detect alarm stop
+
+[Assembly](https://drive.google.com/file/d/1zEwEQPL_oZcpKv1-vZs2qmZso0tvlyG2/view?usp=sharing)
