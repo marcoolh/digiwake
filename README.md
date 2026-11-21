@@ -18,3 +18,6 @@
 ## FS4 - Generating an audio signal
 
 [Assembly](https://drive.google.com/file/d/1QJJtH3CrfIdMJ2S_9I3QHzrtJ4j_gFbE/view?usp=sharing)
+
+## FS5 - Display a menu
+
