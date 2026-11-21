@@ -27,7 +27,7 @@ required:
 -> Buttons required:
 * menu / back (if already in menu or setting a value)
 * confirm (menu item, value)
-* + and - (cycle through alarm, menu, sound; set time, snooze timer, am/pm)
+* \+ and - (cycle through alarm, menu, sound; set time, snooze timer, am/pm)
 
 ### Menu
 ```
