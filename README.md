@@ -56,3 +56,7 @@ menu/
 ## FS6 - Detect alarm stop
 
 [Assembly](https://drive.google.com/file/d/1zEwEQPL_oZcpKv1-vZs2qmZso0tvlyG2/view?usp=sharing)
+
+## full schematic
+
+![Schematic](docs/digiwake.png)
