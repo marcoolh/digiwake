@@ -15,6 +15,34 @@
 
 ## FS3 - settings (TODO)
 
+required:
+- [x] time +/-
+- [x] set / ok
+- [x] am/pm
+- [x] alarm on / off
+- [x] alarm time
+- [x] set alarm sound (2 minimum)
+- [x] set snooze timer
+
+-> Buttons required:
+* menu / back (if already in menu or setting a value)
+* confirm (menu item, value)
+* + and - (cycle through alarm, menu, sound; set time, snooze timer, am/pm)
+
+### Menu
+```
+menu/
+├─ time settings/
+│  ├─ set 12h/24h format
+│  ├─ set time
+├─ alarm settings/
+│  ├─ alarm on/off
+│  ├─ set alarm time
+│  ├─ set alarm sound
+│  ├─ set snooze timer
+```
+
+
 ## FS4 - Generating an audio signal
 
 [Assembly](https://drive.google.com/file/d/1QJJtH3CrfIdMJ2S_9I3QHzrtJ4j_gFbE/view?usp=sharing)
