@@ -7,3 +7,14 @@
 
 ## FS1 - DS1302
 
+[Assembly](https://drive.google.com/file/d/1voet-kAZunt6N1tK_R9MgCMQE3W1XNB7/view?usp=sharing)
+
+## FS2 - LED Matrices
+
+[Assembly](https://drive.google.com/file/d/14Auos1Mu9xcX12qs4B4uwYqz5Ap6sRDC/view?usp=sharing)
+
+## FS3 - settings (TODO)
+
+## FS4 - Generating an audio signal
+
+[Assembly](https://drive.google.com/file/d/1QJJtH3CrfIdMJ2S_9I3QHzrtJ4j_gFbE/view?usp=sharing)
