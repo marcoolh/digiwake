@@ -50,14 +50,17 @@ menu/
 ## FS4 - Generating an audio signal
 
 ![Schematic](docs/fs4.png)
+![Schematic](docs/fs4b.png)
 
 ## FS5 - Display a menu
 
 ![Schematic](docs/fs5.png)
+![Schematic](docs/fs5b.png)
 
 ## FS6 - Detect alarm stop
 
 ![Schematic](docs/fs6.png)
+![Schematic](docs/fs6b.png)
 
 ## full schematic
 
