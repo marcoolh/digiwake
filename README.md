@@ -44,6 +44,7 @@ menu/
 ```
 
 ![Schematic](docs/fs3.png)
+![Schematic](docs/fs3b.png)
 
 
 ## FS4 - Generating an audio signal
