@@ -8,9 +8,11 @@
 ## FS1 - DS1302
 
 ![Schematic](docs/fs1.png)
+![Schematic](docs/fs1b.png)
 ## FS2 - LED Matrices
 
 ![Schematic](docs/fs2.png)
+![Schematic](docs/fs2b.png)
 
 ## FS3 - settings
 
