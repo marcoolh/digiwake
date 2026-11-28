@@ -70,3 +70,7 @@ menu/
 ## full schematic
 
 ![Schematic](docs/digiwake.png)
+
+## possible design
+
+![Display](docs/display.png)

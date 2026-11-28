@@ -1,0 +1,32 @@
+#pragma once
+
+#include <Arduino.h>
+
+class MatrixDisplay {
+public:
+    static constexpr uint8_t WIDTH = 32;
+    static constexpr uint8_t HEIGHT = 8;
+    static constexpr uint8_t MODULES = 4;
+
+    MatrixDisplay(uint8_t din, uint8_t clk, uint8_t cs);
+
+    void begin();
+    void clear();
+
+    void setPixel(int x, int y, bool state = true);
+    bool getPixel(int x, int y);
+
+    void drawLine(int x0, int y0, int x1, int y1);
+    void drawRect(int x, int y, int width, int height);
+    void fillRect(int x, int y, int width, int height);
+
+    void refresh();
+
+private:
+    uint8_t _din, _clk, _cs;
+
+    uint8_t buffer[HEIGHT][WIDTH];
+
+    void sendByte(uint8_t value);
+    void sendCommand(uint8_t module, uint8_t address, uint8_t data);
+};
