@@ -7,9 +7,14 @@
 
 ## FS1 - DS1302
 
+TODO: change clk to GPIO1
+
 ![Schematic](docs/fs1.png)
 ![Schematic](docs/fs1b.png)
+
 ## FS2 - LED Matrices
+
+TODO: change clk to GPIO2
 
 ![Schematic](docs/fs2.png)
 ![Schematic](docs/fs2b.png)
