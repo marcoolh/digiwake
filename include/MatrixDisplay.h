@@ -20,7 +20,11 @@ public:
     void drawRect(int x, int y, int width, int height);
     void fillRect(int x, int y, int width, int height);
 
+    void drawCustom(int x, int y, const uint8_t *bitmap, int width, int height);
+
     void refresh();
+
+    static const uint8_t digitBitmaps[10][24]; // 10 digits, each 4x6 pixels
 
 private:
     uint8_t _din, _clk, _cs;

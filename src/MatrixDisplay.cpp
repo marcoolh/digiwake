@@ -1,4 +1,5 @@
 #include "MatrixDisplay.h"
+#include <fcntl.h>
 
 MatrixDisplay::MatrixDisplay(uint8_t din, uint8_t clk, uint8_t cs)
     : _din(din), _clk(clk), _cs(cs) {
@@ -138,3 +139,97 @@ void MatrixDisplay::fillRect(int x, int y, int width, int height) {
         }
     }
 }
+
+void MatrixDisplay::drawCustom(int x, int y, const uint8_t *bitmap, int width, int height) {
+    for (int py = 0; py < height; py++) {
+        for (int px = 0; px < width; px++) {
+            if (pgm_read_byte(&(bitmap[py * width + px]))) {
+                setPixel(x + px, y + height - 1 - py);
+            }
+        }
+    }
+}
+
+
+const uint8_t MatrixDisplay::digitBitmaps[10][24] = {
+    {
+        0, 1, 1, 0,
+        1, 0, 0, 1,
+        1, 0, 1, 1, 
+        1, 1, 0, 1,
+        1, 0, 0, 1,
+        0, 1, 1, 0
+    },
+    {
+        0, 0, 1, 0,
+        0, 1, 1, 0,
+        0, 0, 1, 0,
+        0, 0, 1, 0,
+        0, 0, 1, 0,
+        0, 1, 1, 1
+    },
+    {
+        0, 1, 1, 0,
+        1, 0, 0, 1,
+        0, 0, 0, 1,
+        0, 1, 1, 0,
+        1, 0, 0, 0,
+        1, 1, 1, 1
+    },
+    {
+        0, 1, 1, 0,
+        1, 0, 0, 1,
+        0, 0, 1, 0,
+        0, 0, 0, 1,
+        1, 0, 0, 1,
+        0, 1, 1, 0
+    },
+    {
+        0, 0, 1, 0,
+        0, 1, 1, 0,
+        1, 0, 1, 0,
+        1, 1, 1, 1,
+        0, 0, 1, 0,
+        0, 0, 1, 0
+    },
+    {
+        1, 1, 1, 1,
+        1, 0, 0, 0,
+        0, 1, 1, 0,
+        0, 0, 0, 1,
+        1, 0, 0, 1,
+        0, 1, 1, 0
+    },
+    {
+        0, 1, 1, 0,
+        1, 0, 0, 1,
+        1, 0, 0, 0,
+        1, 1, 1, 0,
+        1, 0, 0, 1,
+        0, 1, 1, 0
+    },
+    {
+        1, 1, 1, 1,
+        0, 0, 0, 1,
+        0, 0, 1, 0,
+        0, 1, 0, 0,
+        0, 1, 0, 0,
+        0, 1, 0, 0
+    },
+    {
+        0, 1, 1, 0,
+        1, 0, 0, 1,
+        0, 1, 1, 0,
+        1, 0, 0, 1,
+        1, 0, 0, 1,
+        0, 1, 1, 0
+    },
+    {
+        0, 1, 1, 0,
+        1, 0, 0, 1,
+        1, 0, 0, 1,
+        0, 1, 1, 1,
+        0, 0, 0, 1,
+        0, 1, 1, 0
+    }
+};

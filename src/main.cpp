@@ -15,10 +15,11 @@ void setup() {
     display.begin();
     display.clear();
 
-    display.drawDigit(0, 0, 1);
-    display.drawDigit(8, 0, 2);
-    display.drawDigit(16, 0, 3);
-    display.drawDigit(24, 0, 4);
+    display.drawCustom(1, 1, MatrixDisplay::digitBitmaps[0], 4, 6);
+    display.drawCustom(6, 1, MatrixDisplay::digitBitmaps[1], 4, 6);
+    display.drawCustom(11, 1, MatrixDisplay::digitBitmaps[2], 4, 6);
+    display.drawCustom(16, 1, MatrixDisplay::digitBitmaps[3], 4, 6);
+    display.drawCustom(21, 1, MatrixDisplay::digitBitmaps[4], 4, 6);
 
     display.refresh();
 }
