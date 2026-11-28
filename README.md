@@ -74,3 +74,4 @@ menu/
 ## possible design
 
 ![Display](docs/display.png)
+![Digits](docs/digits.png)
