@@ -76,11 +76,10 @@ void render(bool dots) {
 void loop() {
 
   oled.clearDisplay();
-  oled.setTextSize(1);
+  oled.setTextSize(2);
   oled.setTextColor(WHITE);
-  oled.setCursor(10, 10);
+  oled.setCursor(20, 30);
   oled.println("DIGIWAKE");
-  oled.drawRect(SCREEN_WIDTH * .1, SCREEN_HEIGHT * .1, SCREEN_WIDTH * .8, SCREEN_HEIGHT * .3, WHITE);
   oled.display(); 
   uint8_t secReg = rtc.readReg(0) & 0x7F;
 
