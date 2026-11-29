@@ -25,6 +25,7 @@
 
 uint8_t lastSec = 0xFF;
 uint32_t tickMs = 0; // current half second. used only to toggle the dots
+uint32_t btnMs = 0; //debouncing
 bool midDone = true; // done the opoeration between 2 seconds
 bool menu_open = false;
 
@@ -33,10 +34,10 @@ RTC rtc(RTC_RST, RTC_DAT, RTC_CLK);
 Adafruit_SSD1306 oled(SCREEN_WIDTH, SCREEN_HEIGHT, &Wire, -1);
 
 void IRAM_ATTR menu() {
-  if (millis() - tickMs > 10) { // Software debouncing buton
+  if (millis() - btnMs > 10) { // Software debouncing buton
     Serial.println("menu");
   }
-  tickMs = millis();
+  btnMs = millis();
 }
 
 void setup() {
