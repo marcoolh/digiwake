@@ -314,3 +314,16 @@ const uint8_t MatrixDisplay::AMPMBitmaps[2][28] = {
 void MatrixDisplay::drawAMPM(int x, int y, int isAfternoon) {
     drawCustom(x, y, AMPMBitmaps[isAfternoon], 7, 4);
 }
+
+void MatrixDisplay::drawTime(int hours, int minutes, int seconds, bool is24hF) {
+    if (!is24hF) {
+    drawAMPM(25, 4, hours / 12);
+    hours = (hours - 1) % 12 + 1; //reste avec 12 au lieu de 0
+  }
+  drawDigit(1, 1, hours / 10);
+  drawDigit(6, 1, hours % 10);
+  drawDigit(13, 1, minutes / 10);
+  drawDigit(18, 1, minutes % 10);
+  drawMicroDigit(25, 0, seconds / 10);
+  drawMicroDigit(29, 0, seconds % 10);
+}

@@ -22,6 +22,8 @@ public:
 
     void drawCustom(int x, int y, const uint8_t *bitmap, int width, int height);
     void drawDigit(int x, int y, int digit);
+
+    void drawTime(int hours, int minutes, int seconds, bool is24hF);
     void drawMicroDigit(int x, int y, int digit);
     void drawAMPM(int x, int y, int isAfternoon);
 
