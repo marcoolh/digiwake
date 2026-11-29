@@ -35,7 +35,7 @@ Adafruit_SSD1306 oled(SCREEN_WIDTH, SCREEN_HEIGHT, &Wire, -1);
 
 void IRAM_ATTR menu() {
   if (millis() - btnMs > 10) { // Software debouncing buton
-    Serial.println("menu");
+    
   }
   btnMs = millis();
 }
@@ -63,6 +63,13 @@ void setup() {
     for(;;);
   }
   delay(100);
+
+  oled.clearDisplay();
+  oled.setTextSize(2);
+  oled.setTextColor(WHITE);
+  oled.setCursor(20, 30);
+  oled.println("DIGIWAKE");
+  oled.display(); 
 }
 
 void render(bool dots) {
@@ -75,13 +82,6 @@ void render(bool dots) {
 }
 
 void loop() {
-
-  oled.clearDisplay();
-  oled.setTextSize(2);
-  oled.setTextColor(WHITE);
-  oled.setCursor(20, 30);
-  oled.println("DIGIWAKE");
-  oled.display(); 
   uint8_t secReg = rtc.readReg(0) & 0x7F;
 
   if (secReg != lastSec) { // the second just changed
