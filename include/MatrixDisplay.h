@@ -21,10 +21,15 @@ public:
     void fillRect(int x, int y, int width, int height);
 
     void drawCustom(int x, int y, const uint8_t *bitmap, int width, int height);
+    void drawDigit(int x, int y, int digit);
+    void drawMicroDigit(int x, int y, int digit);
+    void drawAMPM(int x, int y, int isAfternoon);
 
     void refresh();
 
-    static const uint8_t digitBitmaps[10][24]; // 10 digits, each 4x6 pixels
+    static const uint8_t digitBitmaps[10][24];              // 10 digits, each 4x6 pixels
+    static const uint8_t microDigitBitmaps[10][9];          // 3x3 pixel digits
+    static const uint8_t AMPMBitmaps[2][28]; // 7x4 pixel indicator
 
 private:
     uint8_t _din, _clk, _cs;

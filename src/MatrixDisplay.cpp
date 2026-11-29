@@ -1,4 +1,5 @@
 #include "MatrixDisplay.h"
+#include <cstdint>
 #include <fcntl.h>
 
 MatrixDisplay::MatrixDisplay(uint8_t din, uint8_t clk, uint8_t cs)
@@ -233,3 +234,83 @@ const uint8_t MatrixDisplay::digitBitmaps[10][24] = {
         0, 1, 1, 0
     }
 };
+
+void MatrixDisplay::drawDigit(int x, int y, int digit) {
+    drawCustom(x, y, digitBitmaps[digit], 4, 6);
+}
+
+const uint8_t MatrixDisplay::microDigitBitmaps[10][9] = {
+    {
+        0, 0, 0,
+        0, 0, 0,
+        0, 0, 0
+    },
+    {
+        0, 0, 0,
+        0, 1, 0,
+        0, 0, 0
+    },
+    {
+        1, 0, 0,
+        0, 0, 0,
+        0, 0, 1
+    },
+    {
+        1, 0, 0,
+        0, 1, 0,
+        0, 0, 1
+    },
+    {
+        1, 0, 1,
+        0, 0, 0,
+        1, 0, 1
+    },
+    {
+        1, 0, 1,
+        0, 1, 0,
+        1, 0, 1
+    },
+    {
+        1, 0, 1,
+        1, 0, 1,
+        1, 0, 1
+    },
+    {
+        1, 0, 1,
+        1, 1, 1,
+        1, 0, 1
+    },
+    {
+        1, 1, 1,
+        1, 0, 1,
+        1, 1, 1
+    },
+    {
+        1, 1, 1,
+        1, 1, 1,
+        1, 1, 1
+    }
+};
+
+void MatrixDisplay::drawMicroDigit(int x, int y, int digit) {
+    drawCustom(x, y, microDigitBitmaps[digit], 3, 3);
+}
+
+const uint8_t MatrixDisplay::AMPMBitmaps[2][28] = {
+    {
+        0, 1, 0, 0, 1, 0, 1,
+        1, 0, 1, 0, 1, 1, 1,
+        1, 1, 1, 0, 1, 0, 1,
+        1, 0, 1, 0, 1, 0, 1
+    },
+    {
+        1, 1, 0, 0, 1, 0, 1,
+        1, 0, 1, 0, 1, 1, 1,
+        1, 1, 0, 0, 1, 0, 1,
+        1, 0, 0, 0, 1, 0, 1
+    }
+};
+
+void MatrixDisplay::drawAMPM(int x, int y, int isAfternoon) {
+    drawCustom(x, y, AMPMBitmaps[isAfternoon], 7, 4);
+}
