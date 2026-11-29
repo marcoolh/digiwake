@@ -1,6 +1,7 @@
 #pragma once
 
 #include <Arduino.h>
+#include <cstdint>
 
 class MatrixDisplay {
 public:
@@ -32,6 +33,7 @@ public:
     static const uint8_t digitBitmaps[10][24];              // 10 digits, each 4x6 pixels
     static const uint8_t microDigitBitmaps[10][9];          // 3x3 pixel digits
     static const uint8_t AMPMBitmaps[2][28]; // 7x4 pixel indicator
+    static const uint8_t timeDotsBitmap[4]; // blinking dots in the middle of the clock
 
 private:
     uint8_t _din, _clk, _cs;

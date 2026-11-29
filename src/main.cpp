@@ -10,6 +10,8 @@
 #define RTC_DAT 40
 #define RTC_CLK 1
 
+uint8_t lastSec = 0xFF;
+
 MatrixDisplay display(
     MATRIX_DIN,
     MATRIX_CLK,
@@ -24,7 +26,6 @@ RTC rtc(
 
 void setup() {
   display.begin();
-  Serial.begin(115200);
   pinMode(RTC_CLK, OUTPUT);
   pinMode(RTC_RST, OUTPUT);
   digitalWrite(RTC_CLK, LOW);
@@ -34,14 +35,22 @@ void setup() {
   rtc.writeReg(0, 0x00);
   rtc.writeReg(1, 0x30);
   rtc.writeReg(2, 0x12);
-
 }
 
 void loop() {
-  Serial.printf("%02d:%02d:%02d\n",
-    rtc.fromBcd(rtc.readReg(2)),
-    rtc.fromBcd(rtc.readReg(1)),
-    rtc.fromBcd(rtc.readReg(0) & 0x7F)
-  );
-  delay(1000);
+  uint8_t secReg = rtc.readReg(0) & 0x7F;
+
+  if (secReg != lastSec) {
+    lastSec = secReg;
+    display.clear();
+    display.drawTime(
+      rtc.fromBcd(rtc.readReg(2)),
+      rtc.fromBcd(rtc.readReg(1)),
+      rtc.fromBcd(rtc.readReg(0) & 0x7F),
+      0 // 12h format by default, settings will be added later
+    );
+    display.drawCustom(11, 2, display.timeDotsBitmap, 1, 4);
+    display.refresh();
+}
+  delay(20); // check every 20ms if the second have changed
 }

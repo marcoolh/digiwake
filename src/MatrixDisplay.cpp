@@ -327,3 +327,5 @@ void MatrixDisplay::drawTime(int hours, int minutes, int seconds, bool is24hF) {
   drawMicroDigit(25, 0, seconds / 10);
   drawMicroDigit(29, 0, seconds % 10);
 }
+
+const uint8_t MatrixDisplay::timeDotsBitmap[4] = {1, 0, 0, 1};
