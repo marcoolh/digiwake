@@ -1,6 +1,5 @@
 #include <NeuroBoardS3.h>
 #include <cstdint>
-#include "HardwareSerial.h"
 #include "MatrixDisplay.h"
 #include "RTC.h"
 #include "esp32-hal-gpio.h"
