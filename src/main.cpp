@@ -35,7 +35,12 @@ Adafruit_SSD1306 oled(SCREEN_WIDTH, SCREEN_HEIGHT, &Wire, -1);
 
 void IRAM_ATTR menu() {
   if (millis() - btnMs > 10) { // Software debouncing buton
-    
+    oled.clearDisplay();
+    oled.setTextSize(2);
+    oled.setTextColor(WHITE);
+    oled.setCursor(20, 30);
+    oled.println("Menu");
+    oled.display();
   }
   btnMs = millis();
 }
@@ -75,7 +80,7 @@ void setup() {
 void render(bool dots) {
   display.clear();
   display.drawTime(rtc.fromBcd(rtc.readReg(2)), rtc.fromBcd(rtc.readReg(1)),
-                   rtc.fromBcd(rtc.readReg(0) & 0x7F), 0);
+                   rtc.fromBcd(rtc.readReg(0) & 0x7F), 1);
   if (dots)
     display.drawCustom(11, 2, display.timeDotsBitmap, 1, 4);
   display.refresh();
