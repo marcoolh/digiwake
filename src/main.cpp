@@ -1,4 +1,26 @@
+<<<<<<< HEAD
 /*  DIGIWAKE - programme principal (main.cpp) */
+=======
+/*
+ * =====================================================================
+ *  DIGIWAKE - programme principal (main.cpp)
+ *  Réveil ESP32-S3 Neuroboard - ING1 ECE
+ *
+ *  Ce fichier remplace votre ancien main. Il garde vos classes
+ *  MatrixDisplay et RTC telles quelles et ajoute :
+ *    - 4 boutons (MENU, +, -, OK) lus SANS interruption, avec anti-rebond
+ *    - un menu sur l'écran OLED (heure, réveil, ON/OFF, 12/24 h,
+ *      durée du snooze, choix de la mélodie)
+ *    - l'alarme : mélodie jouée avec ledcWriteTone(), stockée en Flash
+ *    - le snooze (bouton + ou -, ou la main devant le capteur ultrason)
+ *    - l'arrêt immédiat (bouton OK ou MENU)
+ *    - la sauvegarde des réglages en mémoire non volatile (Preferences)
+ *
+ *  Aucun delay() dans la boucle : tout est cadencé avec millis(),
+ *  donc aucun état n'est bloquant.
+ * =====================================================================
+ */
+>>>>>>> 397cb66 (merge changes)
 
 #include <Arduino.h>
 #include <esp_arduino_version.h>
@@ -818,3 +840,7 @@ void loop() {
   majMatrice();
   majOled();
 }
+<<<<<<< HEAD
+=======
+
+>>>>>>> 397cb66 (merge changes)
