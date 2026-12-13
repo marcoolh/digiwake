@@ -1,8 +1,4 @@
-<<<<<<< HEAD
-/*  DIGIWAKE - programme principal (main.cpp) */
-=======
 /*
- * =====================================================================
  *  DIGIWAKE - programme principal (main.cpp)
  *  Réveil ESP32-S3 Neuroboard - ING1 ECE
  *
@@ -20,7 +16,6 @@
  *  donc aucun état n'est bloquant.
  * =====================================================================
  */
->>>>>>> 397cb66 (merge changes)
 
 #include <Arduino.h>
 #include <esp_arduino_version.h>
@@ -61,7 +56,7 @@
 // ------------------------------------------------------------------
 #define UTILISER_ULTRASON 1        // mettre 0 si le HC-SR04 n'est pas branché
 #define SEUIL_SNOOZE_CM 10         // main à moins de 10 cm = snooze
-#define ARRET_AUTO_MS 10000            // arrêt auto après 10 s (0 = boucle jusqu'à l'arrêt)
+#define ARRET_AUTO_MS 0            // 0 = la mélodie boucle jusqu'à l'arrêt
                                    // 10000 = arrêt automatique au bout de 10 s
 #define TIMEOUT_MENU_MS 30000      // retour à l'accueil après 30 s sans appui
 #define ANTI_REBOND_MS 30          // anti-rebond des boutons
@@ -840,7 +835,3 @@ void loop() {
   majMatrice();
   majOled();
 }
-<<<<<<< HEAD
-=======
-
->>>>>>> 397cb66 (merge changes)
