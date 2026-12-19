@@ -42,8 +42,8 @@
 #define BTN_MOINS 17
 #define BTN_OK 18
 
-#define OLED_SDA 9
-#define OLED_SCL 8
+#define OLED_SDA 8
+#define OLED_SCL 9
 #define OLED_ADDR 0x3C
 
 #define BUZZER_PIN 42    // A VERIFIER sur votre montage
@@ -90,7 +90,7 @@ struct Reglages {
 // ------------------------------------------------------------------
 //  Machine à états de l'interface
 // ------------------------------------------------------------------
-enum Ecran { ACCUEIL, MENU_LISTE, EDIT_HEURE, EDIT_ALARME, EDIT_SNOOZE, SONNERIE };
+enum Ecran { ACCUEIL, MENU_LISTE, EDIT_HEURE, EDIT_ALARME, EDIT_FORMAT, EDIT_SNOOZE, SONNERIE };
 Ecran ecran = ACCUEIL;
 
 enum { ITEM_HEURE, ITEM_ALARME, ITEM_ONOFF, ITEM_FORMAT, ITEM_SNOOZE, ITEM_MELODIE, ITEM_RETOUR, NB_ITEMS };
@@ -102,6 +102,7 @@ int itemSel = 0;
 // Valeurs en cours de modification (on ne sauve qu'au "OK" final)
 uint8_t editH = 0, editM = 0, editVal = 0;
 uint8_t editChamp = 0;  // 0 = heures, 1 = minutes
+bool editFmt24 = true;
 
 // ------------------------------------------------------------------
 //  Heure courante (lue dans le DS1302)
@@ -407,8 +408,8 @@ void ouvrirItem() {
       sauverReglages();
       break;
     case ITEM_FORMAT:
-      reg.fmt24 = !reg.fmt24;
-      sauverReglages();
+      editFmt24 = reg.fmt24;
+      ecran = EDIT_FORMAT;
       break;
     case ITEM_SNOOZE:
       editVal = reg.snoozeMin;
@@ -480,6 +481,16 @@ void traiterBoutons(uint8_t ev) {
       else if (appui(ev, B_MOINS)) editVal = (editVal <= 1) ? 30 : editVal - 1;
       else if (appui(ev, B_OK)) {
         reg.snoozeMin = editVal;
+        sauverReglages();
+        ecran = MENU_LISTE;
+      }
+      break;
+
+    case EDIT_FORMAT:
+      if (appui(ev, B_MENU)) ecran = MENU_LISTE;
+      else if (appui(ev, B_PLUS) || appui(ev, B_MOINS)) editFmt24 = !editFmt24;
+      else if (appui(ev, B_OK)) {
+        reg.fmt24 = editFmt24;
         sauverReglages();
         ecran = MENU_LISTE;
       }
@@ -718,6 +729,20 @@ void dessinerEditionSnooze() {
   oled.print("OK:valider MENU:annul");
 }
 
+void dessinerEditionFormat() {
+  oled.setTextSize(1);
+  oled.setCursor(0, 0);
+  oled.print("FORMAT DE L'HEURE");
+  oled.setTextSize(3);
+  oled.setCursor(28, 16);
+  oled.print(editFmt24 ? "24h" : "12h");
+  oled.setTextSize(1);
+  oled.setCursor(0, 46);
+  oled.print("+/- : changer format");
+  oled.setCursor(0, 56);
+  oled.print("OK:valider MENU:annul");
+}
+
 void dessinerSonnerie() {
   char buf[16];
   oled.fillRect(0, 0, 128, 64, SSD1306_WHITE);
@@ -748,6 +773,7 @@ void majOled() {
     case EDIT_HEURE:
     case EDIT_ALARME: dessinerEditionHeure(); break;
     case EDIT_SNOOZE: dessinerEditionSnooze(); break;
+    case EDIT_FORMAT: dessinerEditionFormat(); break;
     case SONNERIE: dessinerSonnerie(); break;
   }
   oled.display();
@@ -787,13 +813,15 @@ void setup() {
   }
   lireRTC();
 
-  // OLED en I2C sur SDA IO9 / SCL IO8
+  // OLED en I2C sur SDA IO8 / SCL IO9
   Wire.begin(OLED_SDA, OLED_SCL);
+  Wire.setClock(100000);
   oledOk = oled.begin(SSD1306_SWITCHCAPVCC, OLED_ADDR, true, false);
   if (!oledOk) {
     // pas de for(;;) : le réveil continue de marcher même sans OLED
     Serial.println(F("OLED SSD1306 introuvable (verifier cablage / adresse 0x3C)"));
   } else {
+    oled.setTextWrap(false);
     oled.clearDisplay();
     oled.setTextSize(2);
     oled.setTextColor(SSD1306_WHITE);

@@ -318,7 +318,8 @@ void MatrixDisplay::drawAMPM(int x, int y, int isAfternoon) {
 void MatrixDisplay::drawTime(int hours, int minutes, int seconds, bool is24hF) {
     if (!is24hF) {
     drawAMPM(25, 4, hours / 12);
-    hours = (hours - 1) % 12 + 1; //reste avec 12 au lieu de 0
+    hours = hours % 12;
+    if (hours == 0) hours = 12;
   }
   drawDigit(1, 1, hours / 10);
   drawDigit(6, 1, hours % 10);
