@@ -7,17 +7,17 @@
 
 ## FS1 - DS1302
 
-TODO: change clk to GPIO1
+<!-- TODO: change clk to GPIO1 -->
 
 ![Schematic](docs/fs1.png)
-![Schematic](docs/fs1b.png)
+<!-- ![Schematic](docs/fs1b.png) -->
 
 ## FS2 - LED Matrices
 
-TODO: change clk to GPIO2
+<!-- TODO: change clk to GPIO2 -->
 
 ![Schematic](docs/fs2.png)
-![Schematic](docs/fs2b.png)
+<!-- ![Schematic](docs/fs2b.png) -->
 
 ## FS3 - settings
 
@@ -49,29 +49,35 @@ menu/
 ```
 
 ![Schematic](docs/fs3.png)
-![Schematic](docs/fs3b.png)
+<!-- ![Schematic](docs/fs3b.png) -->
 
 
 ## FS4 - Generating an audio signal
 
 ![Schematic](docs/fs4.png)
-![Schematic](docs/fs4b.png)
+<!-- ![Schematic](docs/fs4b.png) -->
 
 ## FS5 - Display a menu
 
 ![Schematic](docs/fs5.png)
-![Schematic](docs/fs5b.png)
+<!-- ![Schematic](docs/fs5b.png) -->
 
 ## FS6 - Detect alarm stop
 
 ![Schematic](docs/fs6.png)
-![Schematic](docs/fs6b.png)
+<!-- ![Schematic](docs/fs6b.png) -->
 
 ## full schematic
 
+### Neuroboard
+
 ![Schematic](docs/digiwake.png)
 
-## possible design
+### ESP32-S3
+
+![Schematic](docs/digiwake_esp32s3.png)
+
+## Main display design
 
 ![Display](docs/display.png)
 ![Digits](docs/digits.png)
